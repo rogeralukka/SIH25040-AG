@@ -1,0 +1,82 @@
+[
+  {
+    "id": "glossary_pres",
+    "title": "PRES - Sea Water Pressure & Depth",
+    "content": "PRES represents sea water pressure measured in decibars (dbar). In oceanography, 1 dbar approximately corresponds to 1 meter of hydrostatic depth. Core Argo floats sample from 5 dbar to 2000 dbar, while Deep Argo floats profile down to 6000 dbar."
+  },
+  {
+    "id": "glossary_temp",
+    "title": "TEMP - In-Situ Sea Water Temperature",
+    "content": "TEMP represents in-situ sea water temperature measured in degrees Celsius (\u00b0C) on the ITS-90 scale. Used to calculate potential temperature, mixed layer depth, and thermocline gradients."
+  },
+  {
+    "id": "glossary_psal",
+    "title": "PSAL - Practical Salinity",
+    "content": "PSAL represents practical salinity on the Practical Salinity Scale 1978 (PSS-78), expressed in Practical Salinity Units (PSU). Crucial for identifying ocean water masses (e.g. ASHSW in Arabian Sea, low salinity river caps in Bay of Bengal, Equatorial salinity maxima)."
+  },
+  {
+    "id": "glossary_doxy",
+    "title": "DOXY - Dissolved Oxygen",
+    "content": "DOXY represents dissolved oxygen concentration in micromoles per kilogram (\u00b5mol/kg). Key indicator of ocean ventilation, biological respiration, and Oxygen Minimum Zones (OMZ) where concentrations drop below 20 \u00b5mol/kg."
+  },
+  {
+    "id": "glossary_chla",
+    "title": "CHLA - Chlorophyll-A Fluorescence",
+    "content": "CHLA represents chlorophyll-a concentration in milligrams per cubic meter (mg/m\u00b3), estimated from optical fluorometers. Used to locate phytoplankton biomass and Deep Chlorophyll Maxima (DCM) in the euphotic zone."
+  },
+  {
+    "id": "glossary_nitrate",
+    "title": "NITRATE - Dissolved Nitrate Concentration",
+    "content": "NITRATE represents dissolved nitrate (NO\u2083\u207b) concentration in micromoles per kilogram (\u00b5mol/kg), measured by UV spectrophotometric sensors (e.g. SUNA, Deep SUNA). Essential nutrient for marine primary productivity."
+  },
+  {
+    "id": "glossary_bbp700",
+    "title": "BBP700 - Optical Particulate Backscattering",
+    "content": "BBP700 represents the particulate backscattering coefficient at 700 nm in units of per meter (m\u207b\u00b9). Proxy for total particulate organic carbon (POC) and suspended sediment dynamics."
+  },
+  {
+    "id": "glossary_ph",
+    "title": "PH_IN_SITU_TOTAL - Ocean In-Situ pH",
+    "content": "PH_IN_SITU_TOTAL represents ocean pH measured on the total hydrogen ion scale at in-situ temperature and pressure by ISFET pH sensors. Used for monitoring ocean acidification and the marine carbonate system."
+  },
+  {
+    "id": "region_arabian_sea",
+    "title": "Arabian Sea Oceanography, OMZ and ASHSW",
+    "content": "The Arabian Sea experiences intense seasonal monsoons driving upwelling along the western boundary. High evaporation in the north generates dense Arabian Sea High Salinity Water (ASHSW, >36.5 PSU). High primary productivity and subsequent organic matter decomposition create one of the world's most acute Oxygen Minimum Zones (OMZ) between 150m and 1000m depth."
+  },
+  {
+    "id": "region_bay_of_bengal",
+    "title": "Bay of Bengal Freshwater Cap & Barrier Layers",
+    "content": "The Bay of Bengal receives massive freshwater discharge from the Ganges-Brahmaputra and Irrawaddy river systems and high precipitation, producing a low-salinity surface layer (31-33 PSU). This strong halocline creates a barrier layer preventing vertical mixing and maintaining high sea surface temperatures."
+  },
+  {
+    "id": "region_equatorial_pacific",
+    "title": "Equatorial Pacific ENSO & Salinity Maximum",
+    "content": "The Equatorial Pacific is dominated by the Walker circulation, trade winds, and the Equatorial Undercurrent (EUC). Equatorial ARGO floats observe the subsurface salinity maximum (35.2\u201335.6 PSU) around 100\u2013150m and thermocline slope variations during El Ni\u00f1o / La Ni\u00f1a events."
+  },
+  {
+    "id": "region_southern_ocean",
+    "title": "Southern Ocean Antarctic Circumpolar Current",
+    "content": "The Southern Ocean features the Antarctic Circumpolar Current (ACC), cold Antarctic Intermediate Water (AAIW), and deep water upwelling. Characterized by low temperatures (1\u20133\u00b0C) and hyper-oxygenated upper layers (>300 \u00b5mol/kg)."
+  },
+  {
+    "id": "float_2902182",
+    "title": "Float WMO 2902182 (Bay of Bengal)",
+    "content": "ARGO Float WMO 2902182 operating in Bay of Bengal managed by INCOIS (India). Core CTD physical package. Latest position: latitude 8.047\u00b0N, longitude 74.041\u00b0E. Recorded 293 observation cycles. Maximum sampled depth: 2001.3 dbar. Active sensor parameters: PRES, TEMP, PSAL."
+  },
+  {
+    "id": "float_2902123",
+    "title": "Float WMO 2902123 (Arabian Sea)",
+    "content": "ARGO Float WMO 2902123 operating in Arabian Sea managed by INCOIS (India). Core CTD physical package. Latest position: latitude 11.5305\u00b0N, longitude 62.8501\u00b0E. Recorded 201 observation cycles. Maximum sampled depth: 2025.6 dbar. Active sensor parameters: PRES, TEMP, PSAL."
+  },
+  {
+    "id": "float_6903093",
+    "title": "Float WMO 6903093 (North Pacific)",
+    "content": "ARGO Float WMO 6903093 operating in North Pacific managed by Coriolis (France / Euro-Argo). Biogeochemical (BGC) sensor package. Latest position: latitude 20.3345\u00b0N, longitude -111.5244\u00b0E. Recorded 114 observation cycles. Maximum sampled depth: 1032.1 dbar. Active sensor parameters: PRES, TEMP, PSAL, DOXY, CHLA, BBP700, PH."
+  },
+  {
+    "id": "float_5906530",
+    "title": "Float WMO 5906530 (North Pacific)",
+    "content": "ARGO Float WMO 5906530 operating in North Pacific managed by AOML (USA / NOAA). Core CTD physical package. Latest position: latitude 35.0033\u00b0N, longitude -133.3016\u00b0E. Recorded 147 observation cycles. Maximum sampled depth: 1500.3 dbar. Active sensor parameters: PRES, TEMP, PSAL."
+  }
+]

@@ -1,0 +1,289 @@
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400;src:url(https://fonts.gstatic.com/s/playfairdisplay/v37/nuFvD7K8cnO4W_p9ZRV9xLX5p_uK.woff2)format('woff2');}@font-face{font-family:'Inter';font-style:normal;font-weight:400;src:url(https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff2)format('woff2');}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;src:url(https://fonts.gstatic.com/s/jetbrainsmono/v18/t64vRet6097QpyMVREzn7U48P5ptI69mS_Xz-m2Y.woff2)format('woff2');}
+
+/* Motion & Micro-interactions */
+@keyframes fade-slide-up {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes slow-reveal {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes bar-draw {
+  0% { transform: scaleY(0); }
+  100% { transform: scaleY(1); }
+}
+
+.stagger-1 { animation: fade-slide-up 1.2s cubic-bezier(0.19, 1, 0.22, 1) 0.1s forwards; opacity: 0; }
+.stagger-2 { animation: fade-slide-up 1.2s cubic-bezier(0.19, 1, 0.22, 1) 0.3s forwards; opacity: 0; }
+.stagger-3 { animation: fade-slide-up 1.2s cubic-bezier(0.19, 1, 0.22, 1) 0.5s forwards; opacity: 0; }
+
+.shader-reveal { animation: slow-reveal 3s cubic-bezier(0.19, 1, 0.22, 1) forwards; opacity: 0; }
+
+.reveal-init {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.2s cubic-bezier(0.19, 1, 0.22, 1), transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-3 { transition-delay: 0.5s; }
+
+.scale-reveal-init {
+    transform: scale(1.05);
+    opacity: 0;
+    transition: transform 2s cubic-bezier(0.19, 1, 0.22, 1), opacity 2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.scale-reveal-active {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.bar-chart-bar {
+  transform-origin: bottom;
+  transform: scaleY(0);
+}
+.reveal-active .bar-chart-bar {
+  animation: bar-draw 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+.bar-delay-1 { animation-delay: 0.1s !important; }
+.bar-delay-2 { animation-delay: 0.2s !important; }
+.bar-delay-3 { animation-delay: 0.3s !important; }
+.bar-delay-4 { animation-delay: 0.4s !important; }
+.bar-delay-5 { animation-delay: 0.5s !important; }
+.bar-delay-6 { animation-delay: 0.6s !important; }
+.bar-delay-7 { animation-delay: 0.7s !important; }
+.bar-delay-8 { animation-delay: 0.8s !important; }
+.bar-delay-9 { animation-delay: 0.9s !important; }
+
+/* Refined Hover Effects */
+.nav-link-hover {
+    position: relative;
+}
+.nav-link-hover::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 1px;
+    bottom: -4px;
+    left: 0;
+    background-color: currentColor;
+    transform-origin: bottom right;
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.nav-link-hover:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+.btn-hover-fx {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+.btn-hover-fx::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    z-index: -1;
+}
+.btn-hover-fx:hover::before {
+    transform: scaleX(1);
+}
+</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-tertiary-fixed":"#001c3a","surface-bright":"#2e3a48","tertiary":"#a5c8ff","on-secondary-fixed":"#001f28","on-tertiary-container":"#6186bc","primary-fixed":"#d5e3ff","on-background":"#d7e3f5","on-primary-fixed-variant":"#30486a","on-surface-variant":"#c4c6cf","primary-fixed-dim":"#b0c8f0","surface-container-lowest":"#040f1b","on-secondary-container":"#003341","on-secondary-fixed-variant":"#004e61","on-secondary":"#003543","on-primary-fixed":"#001c3b","inverse-surface":"#d7e3f5","secondary-container":"#00a3c8","surface-container":"#15202d","background":"#081421","outline":"#8e9198","surface-container-high":"#1f2b38","on-primary-container":"#6f86ab","secondary":"#5bd5fc","tertiary-container":"#001d3d","error-container":"#93000a","primary":"#b0c8f0","inverse-primary":"#485f83","secondary-fixed":"#b7eaff","surface-container-low":"#101c29","on-error-container":"#ffdad6","surface-container-highest":"#2a3643","outline-variant":"#44474e","surface-tint":"#b0c8f0","on-surface":"#d7e3f5","surface":"#081421","inverse-on-surface":"#26313f","primary-container":"#001d3d","on-tertiary":"#00315f","on-primary":"#183152","error":"#ffb4ab","surface-variant":"#2a3643","on-error":"#690005","tertiary-fixed":"#d4e3ff","on-tertiary-fixed-variant":"#1e4879","secondary-fixed-dim":"#5bd5fc","surface-dim":"#081421","tertiary-fixed-dim":"#a5c8ff"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"container-max":"1440px","margin-mobile":"24px","margin-desktop":"64px","gutter":"32px","unit":"8px"},"fontFamily":{"label-technical":["JetBrains Mono"],"headline-md":["Playfair Display"],"display-lg-mobile":["Playfair Display"],"label-caps":["Inter"],"body-md":["Inter"],"body-lg":["Inter"],"display-lg":["Playfair Display"]},"fontSize":{"label-technical":["12px",{"lineHeight":"1.4","letterSpacing":"0.05em","fontWeight":"500"}],"headline-md":["32px",{"lineHeight":"1.3","fontWeight":"400"}],"display-lg-mobile":["40px",{"lineHeight":"1.2","letterSpacing":"-0.01em","fontWeight":"400"}],"label-caps":["11px",{"lineHeight":"1.2","letterSpacing":"0.1em","fontWeight":"600"}],"body-md":["16px",{"lineHeight":"1.6","fontWeight":"400"}],"body-lg":["18px",{"lineHeight":"1.6","fontWeight":"400"}],"display-lg":["64px",{"lineHeight":"1.1","letterSpacing":"-0.02em","fontWeight":"400"}]}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;family=Playfair+Display:wght@100..900&amp;display=swap" rel="stylesheet"/></head><body class="bg-background font-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-transparent"><div class="h-20 w-full px-margin-desktop flex items-center justify-between"><div class="flex items-center gap-12"><span class="font-display-lg text-[24px] tracking-widest text-primary">OCEANA</span><nav class="hidden lg:flex items-center gap-gutter" data-active-classes="text-primary border-b border-primary/30"><a aria-current="page" class="font-label-caps transition-all duration-300 text-primary border-b border-primary/30" data-path="explore" href="#">EXPLORE</a><a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface nav-link-hover transition-colors duration-300" data-path="ask-oceana" href="#">ASK OCEANA</a><a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface nav-link-hover transition-colors duration-300" data-path="data" href="#">DATA</a><a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface nav-link-hover transition-colors duration-300" data-path="about" href="#">ABOUT</a></nav></div><div class="flex items-center gap-unit"><button class="font-label-caps text-label-caps px-6 py-2 border border-primary/20 text-primary hover:bg-primary/10 transition-all duration-500 rounded-full btn-hover-fx">EXPLORE OCEANA</button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-4 hover:scale-105 transition-transform cursor-pointer"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-background"><div class="flex flex-col w-full">
+<!-- HERO SECTION -->
+<section class="relative w-full h-[921px] -mt-20 flex items-center justify-center overflow-hidden bg-background">
+<!-- Shader Background -->
+
+<!-- Deep Gradient Scrim -->
+<div class="absolute inset-0 bg-gradient-to-b from-surface/20 via-surface/40 to-surface-bright z-0 pointer-events-none"></div>
+<!-- Content Grid -->
+<div class="relative w-full max-w-container-max mx-auto px-margin-desktop grid grid-cols-12 gap-gutter pt-20 z-10 items-center h-full">
+<div class="col-span-12 md:col-span-9 lg:col-span-8 flex flex-col gap-6">
+<h1 class="font-display-lg text-display-lg text-on-surface mix-blend-plus-lighter drop-shadow-xl max-w-4xl stagger-1">
+                    Conversational oceanographic intelligence for the next era of exploration.
+                </h1>
+<p class="font-body-lg text-body-lg text-primary-fixed-dim max-w-2xl mt-4 stagger-2">
+                    Bridging the gap between complex marine data and actionable scientific insight through intuitive AI-driven dialogue.
+                </p>
+<div class="flex items-center gap-8 mt-12 stagger-3">
+<button class="px-8 py-4 bg-primary text-on-primary font-label-caps text-label-caps tracking-widest hover:bg-primary-fixed transition-colors shadow-lg shadow-primary/10 rounded-sm btn-hover-fx">
+                        BEGIN EXPLORATION
+                    </button>
+<a class="font-label-caps text-label-caps text-secondary hover:text-secondary-fixed transition-colors flex items-center gap-2 group nav-link-hover" href="#">
+                        VIEW DATA CATALOG
+                        <span class="material-symbols-outlined text-[16px] group-hover:translate-x-2 transition-transform duration-500 ease-out">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Abstract Editorial Typography -->
+<div class="hidden lg:flex col-span-4 items-center justify-end opacity-10 select-none pointer-events-none absolute right-margin-desktop top-1/2 -translate-y-1/2 stagger-3">
+<span class="font-display-lg text-display-lg text-primary [writing-mode:vertical-rl] mix-blend-screen transform rotate-180 tracking-[0.2em]">
+                    OCEANA
+                </span>
+</div>
+</div>
+</section>
+<!-- SECTION 01: INTRODUCTION / MISSION -->
+<section class="w-full bg-surface-bright py-32 px-margin-desktop shadow-xl relative z-20 overflow-hidden">
+<div class="max-w-container-max mx-auto grid grid-cols-12 gap-gutter reveal-init">
+<div class="col-span-12 md:col-span-4 flex flex-col gap-4">
+<span class="font-label-technical text-label-technical text-primary">/ MISSION</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">A New Instrument for Discovery.</h2>
+</div>
+<div class="col-span-12 md:col-span-7 md:col-start-6 flex flex-col">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                    OCEANA transforms massive-scale oceanographic datasets into a responsive, intelligent environment. Built for researchers, policymakers, and the scientifically curious, it acts as a dynamic lens focusing the vast depths of environmental data into precise, actionable clarity.
+                </p>
+<!-- Structural Divider -->
+<div class="w-full h-[1px] bg-primary/10 mt-16 mb-12"></div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="flex flex-col gap-2">
+<span class="font-label-technical text-label-technical text-tertiary">PRECISION</span>
+<span class="font-label-caps text-label-caps text-on-surface">SUB-MILLIMETER</span>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-technical text-label-technical text-tertiary">LATENCY</span>
+<span class="font-label-caps text-label-caps text-on-surface">REAL-TIME INFERENCE</span>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-technical text-label-technical text-tertiary">SCOPE</span>
+<span class="font-label-caps text-label-caps text-on-surface">GLOBAL GRID</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 02: EXPLORE OCEAN DATA -->
+<section class="w-full bg-surface py-40 px-margin-desktop overflow-hidden relative">
+<!-- Ambient Depth Glow -->
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-secondary/5 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="max-w-container-max mx-auto grid grid-cols-12 gap-gutter items-center">
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-8 relative z-10 reveal-init">
+<span class="font-label-technical text-label-technical text-secondary">01 / EXPLORE</span>
+<h3 class="font-display-lg-mobile text-display-lg-mobile text-on-surface leading-tight">
+                    Visualize depth, temperature, and temporal shifts with sub-millimeter precision.
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Our spatial modeling engine maps hydrographic variables in high-fidelity 3D, turning raw global telemetry into an explorable, living topology.
+                </p>
+<div class="mt-4">
+<button class="px-6 py-3 bg-surface-container-high text-on-surface shadow-md font-label-caps text-label-caps hover:bg-surface-container-highest transition-colors duration-500 rounded-sm flex items-center gap-3 group btn-hover-fx">
+<span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_rgba(91,213,252,0.6)] animate-pulse"></span>
+                        LAUNCH VISUALIZER
+                    </button>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-6 lg:col-start-7 relative mt-16 lg:mt-0">
+<div class="w-full aspect-[4/5] bg-surface-container-lowest rounded-lg shadow-2xl relative overflow-hidden group scale-reveal-init">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-[2s] ease-out group-hover:scale-105 opacity-80 mix-blend-luminosity" data-alt="A highly detailed 3D topographic map of the ocean floor, bathed in deep bioluminescent blue and cyan light. Architectural precision with glowing white grid lines, depth markers, and thermal heatmaps overlaying the deep marine trenches. Minimalist, high-contrast, scientific visualization style, evoking a futuristic research instrument." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBlPtMNBXl7UzQUJbFZdotFHW5iocZweSD57LjvIvgEKf4BizblKowBrEJsCnvl_QT1u2py5qCn2huDVjkQdEu2mY3y_OPugveRgLWW-4N8DbtDkOFd6VIKAb_2QJOMmAlqthmrm7iKM4C3fIy5_SiV-tWwOhUXZYdzoQw6T5GARVJyxZWrUFmihx6HM0VwZlZpkJ4PhfQuD5VmfEw8RtklVQLFiXGFudagmMSTzQUU_n9e3E_ax5heRQ')"></div>
+<!-- Architectural Glass Overlay Panel -->
+<div class="absolute bottom-8 left-8 right-8 p-6 backdrop-blur-2xl bg-surface/60 shadow-lg rounded-sm text-on-surface flex flex-col gap-3 border-t border-l border-white/5">
+<div class="flex items-center justify-between">
+<span class="font-label-technical text-label-technical text-primary">MARIANA TRENCH / DEPTH PROFILE</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">analytics</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden mt-2">
+<div class="h-full bg-secondary w-[85%] relative">
+<div class="absolute top-0 right-0 w-4 h-full bg-white blur-[2px] opacity-50"></div>
+</div>
+</div>
+<div class="flex justify-between font-label-technical text-[10px] text-on-surface-variant mt-1">
+<span>SURFACE (0m)</span>
+<span class="text-secondary">10,984m</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 03: ASK OCEANA -->
+<section class="w-full bg-surface-container-lowest py-40 px-margin-desktop relative">
+<div class="max-w-[900px] mx-auto flex flex-col items-center gap-16">
+<div class="text-center flex flex-col items-center gap-6 reveal-init">
+<span class="font-label-technical text-label-technical text-tertiary">02 / ASK OCEANA</span>
+<h3 class="font-display-lg-mobile text-display-lg-mobile text-on-surface">The Intelligence Interface.</h3>
+</div>
+<!-- Conversational UI Container -->
+<div class="w-full bg-surface/80 backdrop-blur-3xl shadow-2xl rounded-2xl p-8 flex flex-col gap-8 relative overflow-hidden border-t border-l border-white/5 reveal-init reveal-delay-1">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none"></div>
+<!-- Message User -->
+<div class="flex items-start gap-4 self-end w-4/5 lg:w-2/3 reveal-init reveal-delay-2">
+<div class="flex-1 bg-surface-bright/80 p-6 rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl shadow-md border-t border-white/5">
+<p class="font-body-md text-body-md text-on-surface">Show me the thermal anomalies in the Indian Ocean over the last decade.</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center shrink-0 shadow-inner text-primary">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+<!-- Message AI -->
+<div class="flex items-start gap-4 self-start w-[95%] reveal-init reveal-delay-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0 shadow-inner text-secondary">
+<span class="material-symbols-outlined text-[18px]">water_drop</span>
+</div>
+<div class="flex-1 bg-surface-container/90 p-6 rounded-tl-none rounded-tr-2xl rounded-bl-2xl rounded-br-2xl shadow-lg border-t border-white/5">
+<p class="font-body-md text-body-md text-on-surface mb-8">Analyzing decade-scale telemetry for the Indian Ocean basin. Anomalous heating events detected clustered in the equatorial region...</p>
+<!-- Inline Data Visualization Component -->
+<div class="w-full bg-surface-container-lowest rounded-lg p-6 shadow-inner relative flex flex-col gap-4 reveal-init">
+<span class="font-label-technical text-label-technical text-on-surface-variant flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-error shadow-[0_0_6px_rgba(255,180,171,0.8)] animate-pulse"></span>
+                                ANOMALY INDEX (2013-2023)
+                            </span>
+<!-- Minimal Bar Chart -->
+<div class="w-full h-32 flex items-end justify-between gap-1 px-2 pb-2 mt-4">
+<div class="flex-1 h-[25%] bg-secondary/30 hover:bg-secondary transition-colors rounded-t-sm bar-chart-bar bar-delay-1"></div>
+<div class="flex-1 h-[35%] bg-secondary/30 hover:bg-secondary transition-colors rounded-t-sm bar-chart-bar bar-delay-2"></div>
+<div class="flex-1 h-[30%] bg-secondary/30 hover:bg-secondary transition-colors rounded-t-sm bar-chart-bar bar-delay-3"></div>
+<div class="flex-1 h-[50%] bg-secondary/30 hover:bg-secondary transition-colors rounded-t-sm bar-chart-bar bar-delay-4"></div>
+<div class="flex-1 h-[75%] bg-error/70 hover:bg-error transition-colors shadow-[0_0_10px_rgba(255,180,171,0.2)] rounded-t-sm bar-chart-bar bar-delay-5"></div>
+<div class="flex-1 h-[45%] bg-secondary/30 hover:bg-secondary transition-colors rounded-t-sm bar-chart-bar bar-delay-6"></div>
+<div class="flex-1 h-[85%] bg-error hover:bg-error-container transition-colors shadow-[0_0_15px_rgba(255,180,171,0.4)] rounded-t-sm bar-chart-bar bar-delay-7"></div>
+<div class="flex-1 h-[95%] bg-error hover:bg-error-container transition-colors shadow-[0_0_15px_rgba(255,180,171,0.5)] rounded-t-sm bar-chart-bar bar-delay-8"></div>
+<div class="flex-1 h-[60%] bg-secondary/30 hover:bg-secondary transition-colors rounded-t-sm bar-chart-bar bar-delay-9"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Input Bar -->
+<div class="w-full mt-6 bg-surface-container-highest/50 rounded-full p-2 pl-6 flex items-center shadow-inner relative border border-white/5 backdrop-blur-md reveal-init">
+<span class="font-label-technical text-label-technical text-primary mr-3">&gt;</span>
+<input class="flex-1 bg-transparent border-none outline-none font-label-technical text-label-technical text-on-surface placeholder:text-on-surface-variant/40" placeholder="Refine parameters or request spatial forecast..." readonly="" type="text"/>
+<button class="w-12 h-12 bg-primary text-on-primary rounded-full flex items-center justify-center hover:bg-primary-fixed transition-colors shadow-md ml-4 hover:scale-105 duration-300">
+<span class="material-symbols-outlined text-[20px]">arrow_upward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-lowest py-margin-desktop border-t border-outline-variant/10"><div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-3 gap-gutter"><div class="flex flex-col gap-unit"><span class="font-display-lg text-[20px] text-primary">OCEANA</span><p class="font-body-md text-on-surface-variant max-w-xs">The intersection of oceanic depth and technological precision.</p></div><div class="flex flex-col gap-unit"><span class="font-label-caps text-label-caps text-on-surface mb-2">RESOURCES</span><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Deep Sea Archives</a><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Research Papers</a></div><div class="flex flex-col gap-unit"><span class="font-label-caps text-label-caps text-on-surface mb-2">LEGAL</span><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Inquiry</a><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Data Ethics</a></div></div></footer>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('reveal-active');
+                if (entry.target.classList.contains('scale-reveal-init')) {
+                    entry.target.classList.add('scale-reveal-active');
+                }
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+
+    document.querySelectorAll('.reveal-init, .scale-reveal-init').forEach(el => {
+        observer.observe(el);
+    });
+});
+</script>
+</body></html>

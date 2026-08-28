@@ -1,0 +1,10 @@
+{
+  "release_tag": "SIH25040-FINAL-VERIFIED",
+  "commit_hash": "4474614fd1ad60dcfb3dc342d4f5fa8c50235608",
+  "public_url": "https://cultures-includes-salary-decent.trycloudflare.com",
+  "frontend_public_url": "https://cultures-includes-salary-decent.trycloudflare.com",
+  "backend_public_url": "https://cultures-includes-salary-decent.trycloudflare.com",
+  "provider": "Cloudflare Global Anycast Edge Network",
+  "routing": "Single-Origin Reverse Proxy (Next.js -> FastAPI)",
+  "timestamp": "2026-08-28T06:11:50Z"
+}
