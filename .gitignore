@@ -1,0 +1,77 @@
+# =========================================================================
+# OCEANA / FloatChat — Production .gitignore
+# =========================================================================
+
+# --- Python Virtual Environments & Bytecode ---
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# --- Node & Next.js Build Artifacts ---
+node_modules/
+.next/
+out/
+build/
+dist/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# --- Environment & Secret Files (DO NOT COMMIT) ---
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*
+!.env.example
+
+# --- Runtime Generated Database Files (> 100MB / Auto-seeded via Seeder) ---
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite3
+*.db
+BACKEND/data/db/*.duckdb
+BACKEND/data/db/*.duckdb.wal
+
+# --- Binaries, Tool Executables & Archive Zips (> 50MB / External Tools) ---
+bin/
+*.exe
+*.dll
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+FRONTEND/OCEANA-HERO.zip
+BACKEND/bin/
+
+# --- IDE & OS Files ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Runtime Process Logs & Temporary Diagnostics ---
+*.log
+backend.log
+frontend.log
+public_tunnel.log
+public_deployment_meta.json
+public_verification_results.json

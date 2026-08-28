@@ -1,0 +1,30 @@
+﻿{
+  "mcpServers": {
+    "tavily": {
+      "command": "npx",
+      "args": ["-y", "tavily-mcp"],
+      "env": {
+        "TAVILY_API_KEY": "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"
+      }
+    },
+    "shadcn-ui": {
+      "command": "npx",
+      "args": ["-y", "@jpisnice/shadcn-ui-mcp-server@latest"]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "C:\\Users\\Roger\\Desktop", "C:\\Users\\Roger\\Downloads"]
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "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"
+      }
+    },
+    "memory": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"]
+    }
+  }
+}
